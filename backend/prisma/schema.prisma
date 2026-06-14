@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Lot {
+  id          Int         @id @default(autoincrement())
+  title       String
+  description String?
+  price       Int
+  category    String
+  images      String      @default("[]")
+  inStock     Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+  views       LotView[]
+}
+
+model LotView {
+  id       Int      @id @default(autoincrement())
+  lotId    Int
+  lot      Lot      @relation(fields: [lotId], references: [id], onDelete: Cascade)
+  viewedAt DateTime @default(now())
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  customerId Int?
+  customer   Customer?   @relation(fields: [customerId], references: [id])
+  name       String
+  phone      String
+  address    String?
+  comment    String?
+  status     String      @default("new")
+  promoCode  String?
+  discount   Int         @default(0)
+  total      Int
+  courierId     Int?
+  floristId     Int?
+  paymentStatus String?  @default("unpaid")
+  paymentMethod String?
+  tags          String?  @default("[]")
+  createdAt     DateTime @default(now())
+  updatedAt     String?
+  items         OrderItem[]
+}
+
+model OrderItem {
+  id       Int   @id @default(autoincrement())
+  orderId  Int
+  lotId    Int
+  quantity Int   @default(1)
+  price    Int
+  order    Order @relation(fields: [orderId], references: [id])
+  lot      Lot   @relation(fields: [lotId], references: [id])
+}
+
+model Admin {
+  id          Int     @id @default(autoincrement())
+  username    String  @unique
+  password    String
+  role        String  @default("admin")
+  permissions String  @default("[]")
+  active      Boolean @default(true)
+}
+
+model Customer {
+  id               Int      @id @default(autoincrement())
+  name             String
+  email            String?  @unique
+  phone            String?
+  telegramId       String?  @unique
+  telegramUsername String?
+  passwordHash     String?
+  blocked          Boolean  @default(false)
+  loyaltyStatus    String?
+  residentOverride String?
+  adminNotes       String?
+  createdAt        DateTime @default(now())
+  orders           Order[]
+}
+
+model PromoCode {
+  id         Int       @id @default(autoincrement())
+  code       String    @unique
+  type       String    @default("percent")
+  discount   Int
+  active     Boolean   @default(true)
+  maxUses    Int?
+  usedCount  Int       @default(0)
+  expiresAt  DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+model AdminLog {
+  id        Int      @id @default(autoincrement())
+  adminId   Int
+  username  String
+  action    String
+  details   String?
+  createdAt DateTime @default(now())
+}
+
+model InventoryItem {
+  id          Int                 @id @default(autoincrement())
+  name        String
+  unit        String              @default("шт")
+  quantity    Float               @default(0)
+  minQuantity Float               @default(5)
+  cost        Float?
+  createdAt   DateTime            @default(now())
+  updatedAt   String?
+  movements   InventoryMovement[]
+}
+
+model InventoryMovement {
+  id        Int           @id @default(autoincrement())
+  itemId    Int
+  item      InventoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  type      String
+  quantity  Float
+  reason    String?
+  orderId   Int?
+  adminId   Int?
+  adminName String?
+  createdAt DateTime      @default(now())
+}
+
+model PasswordReset {
+  id        Int      @id @default(autoincrement())
+  email     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model TelegramPending {
+  token       String    @id
+  confirmedAt DateTime?
+  customerId  Int?
+  jwt         String?
+  createdAt   DateTime  @default(now())
+}
+
+model EmailVerification {
+  id           Int      @id @default(autoincrement())
+  email        String
+  name         String
+  passwordHash String
+  code         String
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+}

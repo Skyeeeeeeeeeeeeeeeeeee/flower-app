@@ -1,0 +1,98 @@
+.title { font-size: 22px; font-weight: 700; margin-bottom: 24px; color: var(--text); }
+
+.twoCol {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 24px;
+  max-width: 1120px;
+}
+.filterPanel {
+  width: 200px;
+  flex-shrink: 0;
+  padding-top: 58px;
+}
+
+@media (max-width: 768px) {
+  .twoCol {
+    flex-direction: column;
+    padding: 16px;
+  }
+  .filterPanel {
+    width: 100%;
+    padding-top: 0;
+  }
+  .card {
+    padding: 14px 16px;
+  }
+}
+
+.list { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card:hover { box-shadow: var(--shadow); }
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.orderId { font-size: 15px; font-weight: 700; color: var(--text); margin-right: 10px; }
+.date    { font-size: 12px; color: var(--text-3); }
+
+.statusSelect {
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  width: auto;
+  background: var(--surface);
+  cursor: pointer;
+  border: 1.5px solid;
+}
+
+.customer { display: flex; align-items: center; gap: 14px; }
+.name     { font-size: 14px; font-weight: 600; color: var(--text); }
+.phone    { font-size: 13px; color: var(--accent); font-weight: 500; }
+.phone:hover { text-decoration: underline; }
+
+.address { font-size: 13px; color: var(--text-2); }
+.comment { font-size: 13px; color: var(--text-2); font-style: italic; }
+
+.items {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.itemTitle { font-size: 13px; color: var(--text); }
+.itemMeta  { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+
+.total {
+  text-align: right;
+  font-size: 15px;
+  color: var(--text);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx prisma *)",
+      "Bash(npx expo *)",
+      "Bash(npx tsc *)",
+      "Bash(npx ts-node *)",
+      "Bash(node -e 'const {PrismaClient} = require\\('\\\\''@prisma/client'\\\\''\\); const p = new PrismaClient\\(\\); p.customer.deleteMany\\({where:{email:'\\\\''aleksandrp646@gmail.com'\\\\''}}\\).then\\(r=>console.log\\('\\\\''Удалено:'\\\\'',r.count\\)\\).finally\\(\\(\\)=>p.$disconnect\\(\\)\\)')"
+    ]
+  }
+}

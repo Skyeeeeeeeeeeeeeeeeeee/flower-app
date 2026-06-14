@@ -1,0 +1,185 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.035em;
+}
+
+.addBtn {
+  background: linear-gradient(135deg, #c80000 0%, #8f0000 100%);
+  color: #fff;
+  padding: 9px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 12px rgba(180,0,0,0.3), 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: all 0.18s cubic-bezier(0.4,0,0.2,1);
+}
+.addBtn:hover {
+  filter: none;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(180,0,0,0.38), 0 2px 6px rgba(0,0,0,0.12);
+}
+.addBtn:active { transform: translateY(0); }
+
+.search {
+  width: 300px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: var(--shadow-xs);
+}
+
+.empty {
+  color: var(--text-3);
+  font-size: 14px;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(226px, 1fr));
+  gap: 16px;
+}
+
+/* ── Product card ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.22s var(--ease), transform 0.22s var(--ease), border-color 0.22s;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  border-color: rgba(0,0,0,0.06);
+}
+
+/* ── Image ── */
+.imgWrap {
+  position: relative;
+  height: 180px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+.card:hover .img { transform: scale(1.04); }
+
+.noImg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-3);
+  font-size: 36px;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+/* ── Badges ── */
+.outBadge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: rgba(8,9,14,0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255,255,255,0.9);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ── Info ── */
+.info {
+  padding: 14px 16px 12px;
+  flex: 1;
+}
+.category {
+  font-size: 9.5px;
+  color: var(--accent);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 5px;
+}
+.lotTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.price {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+.price span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* ── Actions ── */
+.actions {
+  display: flex;
+  gap: 7px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-2);
+  background: var(--surface-2);
+}
+.editBtn {
+  background: var(--text);
+  color: #fff;
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 7px 10px;
+  justify-content: center;
+  border-radius: 7px;
+  letter-spacing: -0.01em;
+  transition: all 0.15s;
+}
+.editBtn:hover { filter: none; background: #1a1a2e; }
+
+.delBtn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(180,0,0,0.18) !important;
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 7px 10px;
+  justify-content: center;
+  border-radius: 7px;
+  transition: all 0.15s;
+}
+.delBtn:hover {
+  background: rgba(180,0,0,0.06);
+  border-color: rgba(180,0,0,0.3) !important;
+  filter: none;
+}

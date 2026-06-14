@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Process -Name \"node\" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq \"\" } | Select-Object Id, CPU, StartTime | Where-Object { $_.CPU -lt 10 }; netstat -ano | findstr \":8081\")",
+      "PowerShell(node --version)",
+      "PowerShell(cd \"c:\\\\Users\\\\79231\\\\Desktop\\\\flower-app\\\\mobile\"; $env:NODE_OPTIONS=\"--no-experimental-strip-types\"; npx expo start 2>&1 | Select-Object -First 30)",
+      "PowerShell(npm view expo-modules-core versions --json 2>&1 | ConvertFrom-Json | Where-Object { $_ -match \"^2\\\\.\" } | Select-Object -Last 10)",
+      "PowerShell(npm view expo-modules-core@2.4.2 main 2>&1)",
+      "PowerShell(foreach \\($v in @\\(\"1.12.26\",\"2.0.0\",\"2.1.0\",\"2.2.0\"\\)\\) { $main = npm view expo-modules-core@$v main 2>&1; Write-Host \"$v -> $main\" })",
+      "PowerShell(cd \"c:\\\\Users\\\\79231\\\\Desktop\\\\flower-app\\\\mobile\"; $env:NODE_OPTIONS=\"--no-experimental-strip-types\"; npx expo start 2>&1 | Select-Object -First 25)",
+      "PowerShell(foreach \\($v in @\\(\"13.0.3\",\"14.0.1\",\"14.0.2\",\"56.0.5\"\\)\\) { $hasPlugin = npm view expo-web-browser@$v dist-tags 2>&1; $files = npm view expo-web-browser@$v files 2>&1; $hasPlugin2 = $files -match \"app.plugin\"; Write-Host \"$v has app.plugin.js: $hasPlugin2\" })",
+      "PowerShell(cd \"c:\\\\Users\\\\79231\\\\Desktop\\\\flower-app\\\\mobile\"; npm install expo-web-browser@~14.0.1 --legacy-peer-deps 2>&1 | Select-Object -Last 3; $env:NODE_OPTIONS=\"--no-experimental-strip-types\"; npx expo start 2>&1 | Select-Object -First 20)",
+      "PowerShell(Get-Process -Name node -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Start-Process cmd -ArgumentList \"/c cd /d c:\\\\Users\\\\79231\\\\Desktop\\\\flower-app\\\\backend && npx ts-node src/index.ts > server.log 2>&1\" -WindowStyle Hidden)",
+      "Bash(npm list *)",
+      "Bash(Select-String \"linear\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\79231\\\\Desktop\\\\flower-app\\\\backend\\\\public\\\\miniapp\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\79231\\\\Desktop\\\\flower-app\\\\landing\")"
+    ]
+  }
+}

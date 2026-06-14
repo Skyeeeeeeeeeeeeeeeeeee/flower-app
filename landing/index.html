@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алексей Меринов — Психотерапевт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #1C2B4A;
+      --navy2: #243357;
+      --navy3: #2E4070;
+      --mint: #5EC4B0;
+      --mint2: #4AADA0;
+      --cream: #F5F0E8;
+      --cream2: #EDE8DF;
+      --beige: #F9F6F0;
+      --text: #1A1A2E;
+      --text2: #4A4A6A;
+      --white: #FFFFFF;
+      --r: 18px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--beige); color: var(--text); line-height: 1.6; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--navy);
+      padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo { color: white; font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+    .nav-logo span { color: var(--mint); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.65); font-size: 14px; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: white; }
+    .nav-cta { background: var(--mint); color: var(--navy); font-weight: 700; font-size: 14px; padding: 9px 22px; border-radius: 22px; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--mint2); }
+
+    /* ── HERO ── */
+    .hero-section { background: var(--navy); }
+    .hero {
+      max-width: 1180px; margin: 0 auto;
+      padding: 80px 48px 90px;
+      display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(94,196,176,0.15); border: 1px solid rgba(94,196,176,0.3);
+      color: var(--mint); font-size: 13px; font-weight: 600;
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 24px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 3.2vw, 44px); font-weight: 800;
+      color: white; line-height: 1.2; margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--mint); }
+    .hero-sub {
+      font-size: 17px; color: rgba(255,255,255,0.7);
+      line-height: 1.7; margin-bottom: 36px; max-width: 500px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--mint); color: var(--navy);
+      font-weight: 700; font-size: 15px;
+      padding: 14px 32px; border-radius: 28px;
+      text-decoration: none; display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(94,196,176,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(94,196,176,0.45); }
+    .btn-ghost {
+      color: rgba(255,255,255,0.7); font-size: 15px; font-weight: 500;
+      text-decoration: none; display: flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost:hover { color: white; }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+      padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hstat-num { font-size: 30px; font-weight: 800; color: white; line-height: 1; }
+    .hstat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px; padding: 32px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .hero-card-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--mint), var(--navy3));
+      display: flex; align-items: center; justify-content: center; font-size: 32px;
+    }
+    .hero-card-name { color: white; font-size: 20px; font-weight: 700; }
+    .hero-card-role { color: var(--mint); font-size: 14px; font-weight: 500; }
+    .hero-card-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); }
+    .hero-badge {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(255,255,255,0.05); border-radius: 12px; padding: 12px;
+    }
+    .hero-badge-icon { font-size: 18px; flex-shrink: 0; }
+    .hero-badge-text { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.45; }
+
+    /* ── SECTION SHARED ── */
+    .section { padding: 80px 48px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .s-label {
+      display: inline-block; background: var(--mint); color: var(--navy);
+      font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 16px;
+    }
+    .s-label-light {
+      display: inline-block; background: rgba(94,196,176,0.2); color: var(--mint);
+      font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 16px;
+    }
+    .s-title { font-size: clamp(22px, 2.8vw, 36px); font-weight: 800; margin-bottom: 12px; }
+    .s-title-light { color: white; }
+    .s-sub { font-size: 16px; color: var(--text2); line-height: 1.65; max-width: 560px; margin-bottom: 48px; }
+    .s-sub-light { color: rgba(255,255,255,0.65); }
+
+    /* ── PROBLEMS ── */
+    #problems { background: var(--beige); }
+    .problems-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .prob-card {
+      background: white; border-radius: var(--r); padding: 28px 24px;
+      border-top: 4px solid var(--mint);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .prob-card:nth-child(2) { border-top-color: #F4A261; }
+    .prob-card:nth-child(3) { border-top-color: #8B9CF4; }
+    .prob-card:nth-child(4) { border-top-color: #E07BB5; }
+    .prob-card:nth-child(5) { border-top-color: #F4D461; }
+    .prob-card:nth-child(6) { border-top-color: #61C8F4; }
+    .prob-card:nth-child(7) { border-top-color: #A8E07B; }
+    .prob-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+    .prob-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .prob-desc { font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+    /* ── BENEFITS ── */
+    #benefits { background: var(--navy); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .ben-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--r); padding: 28px 22px;
+      transition: background 0.2s;
+    }
+    .ben-card:hover { background: rgba(255,255,255,0.1); }
+    .ben-icon { font-size: 32px; margin-bottom: 16px; }
+    .ben-title { font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px; }
+    .ben-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+    /* ── STEPS ── */
+    #steps { background: var(--cream); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .step-card {
+      background: white; border-radius: var(--r); padding: 32px 24px; text-align: center;
+      position: relative;
+    }
+    .step-card::after {
+      content: '→';
+      position: absolute; right: -16px; top: 50%; transform: translateY(-50%);
+      font-size: 20px; color: var(--mint); z-index: 1;
+    }
+    .step-card:last-child::after { display: none; }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--navy); color: white;
+      font-size: 18px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+    }
+    .step-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .step-desc { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--beige); }
+    .about-grid { display: grid; grid-template-columns: 340px 1fr; gap: 60px; align-items: start; }
+    .about-left { display: flex; flex-direction: column; gap: 16px; }
+    .about-photo {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--navy2) 0%, var(--navy) 100%);
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: center; font-size: 80px;
+    }
+    .about-award {
+      background: var(--navy); color: white; border-radius: 14px; padding: 16px 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .about-award-icon { font-size: 28px; flex-shrink: 0; }
+    .about-award-text { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.45; }
+    .about-award-text strong { color: white; display: block; font-size: 14px; }
+    .about-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+    .astat {
+      background: white; border-radius: 14px; padding: 18px;
+      border-left: 3px solid var(--mint);
+    }
+    .astat-num { font-size: 26px; font-weight: 800; color: var(--navy); }
+    .astat-label { font-size: 13px; color: var(--text2); margin-top: 2px; }
+    .about-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .about-list-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; color: var(--text);
+    }
+    .about-list-item::before {
+      content: '';
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--mint); flex-shrink: 0; margin-top: 8px;
+    }
+    .about-quote {
+      background: var(--navy); color: white;
+      border-radius: 16px; padding: 24px;
+      border-left: 4px solid var(--mint);
+      font-size: 15px; line-height: 1.7; font-style: italic;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--navy); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .rev-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--r); padding: 28px;
+    }
+    .rev-stars { color: var(--mint); font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+    .rev-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 20px; }
+    .rev-author strong { color: white; font-size: 14px; display: block; }
+    .rev-author span { color: rgba(255,255,255,0.45); font-size: 12px; }
+
+    /* ── FORMATS ── */
+    #formats { background: var(--cream); }
+    .formats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .fmt-card {
+      background: white; border-radius: var(--r); padding: 28px 24px;
+      display: flex; flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .fmt-card.featured {
+      background: var(--navy); color: white;
+      box-shadow: 0 8px 32px rgba(28,43,74,0.25);
+    }
+    .fmt-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+    .fmt-card.featured:hover { box-shadow: 0 16px 40px rgba(28,43,74,0.35); }
+    .fmt-icon { font-size: 36px; margin-bottom: 16px; }
+    .fmt-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .fmt-card.featured .fmt-title { color: white; }
+    .fmt-price { font-size: 22px; font-weight: 800; color: var(--mint); margin-bottom: 12px; }
+    .fmt-desc { font-size: 14px; color: var(--text2); line-height: 1.65; flex: 1; }
+    .fmt-card.featured .fmt-desc { color: rgba(255,255,255,0.65); }
+    .fmt-btn {
+      display: inline-block; margin-top: 20px;
+      background: var(--mint); color: var(--navy);
+      font-weight: 700; font-size: 14px; padding: 10px 20px;
+      border-radius: 20px; text-decoration: none; text-align: center;
+      transition: background 0.2s;
+    }
+    .fmt-btn:hover { background: var(--mint2); }
+    .fmt-btn-ghost {
+      display: inline-block; margin-top: 20px;
+      border: 1.5px solid #ddd; color: var(--text2);
+      font-weight: 600; font-size: 14px; padding: 10px 20px;
+      border-radius: 20px; text-decoration: none; text-align: center;
+      transition: border-color 0.2s;
+    }
+    .fmt-btn-ghost:hover { border-color: var(--navy); color: var(--navy); }
+
+    /* ── FAQ ── */
+    #faq { background: var(--beige); }
+    .faq-wrap { max-width: 780px; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: white; border-radius: 14px; overflow: hidden; }
+    .faq-q {
+      padding: 20px 24px; font-size: 15px; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--navy); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0; transition: transform 0.25s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--mint); }
+    .faq-a { display: none; padding: 0 24px 20px; font-size: 15px; color: var(--text2); line-height: 1.7; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .contact-info .s-title-light { margin-bottom: 16px; }
+    .contact-info p { font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 24px; }
+    .contact-features { display: flex; flex-direction: column; gap: 14px; }
+    .contact-feat { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.75); font-size: 14px; }
+    .contact-feat-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(94,196,176,0.15);
+      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+    }
+    .c-form { display: flex; flex-direction: column; gap: 12px; }
+    .c-input {
+      padding: 14px 18px; border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 12px; font-size: 15px; outline: none;
+      background: rgba(255,255,255,0.07); color: white;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+    }
+    .c-input::placeholder { color: rgba(255,255,255,0.35); }
+    .c-input:focus { border-color: var(--mint); background: rgba(255,255,255,0.1); }
+    .c-textarea { resize: none; min-height: 96px; }
+    .c-check {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.5;
+    }
+    .c-check input { margin-top: 2px; accent-color: var(--mint); flex-shrink: 0; }
+    .c-submit {
+      background: var(--mint); color: var(--navy);
+      font-weight: 700; font-size: 16px;
+      padding: 15px; border-radius: 12px;
+      border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+    }
+    .c-submit:hover { background: var(--mint2); }
+    .c-success { display: none; text-align: center; padding: 40px; background: rgba(94,196,176,0.1); border-radius: 16px; border: 1px solid rgba(94,196,176,0.3); }
+    .c-success-icon { font-size: 48px; margin-bottom: 14px; }
+    .c-success-title { font-size: 20px; font-weight: 700; color: white; margin-bottom: 8px; }
+    .c-success-text { font-size: 15px; color: rgba(255,255,255,0.6); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #131E35; color: rgba(255,255,255,0.4);
+      padding: 24px 48px; font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer span { color: rgba(255,255,255,0.4); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .problems-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefits-grid, .formats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section { padding: 60px 20px; }
+      .hero { grid-template-columns: 1fr; padding: 52px 20px 60px; gap: 40px; }
+      .hero-card { display: none; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .step-card::after { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo { max-width: 260px; aspect-ratio: 1; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .problems-grid, .reviews-grid, .benefits-grid, .formats-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Иванов <span>·</span> Психотерапевт</div>
+  <ul class="nav-links">
+    <li><a href="#problems">С чем помогу</a></li>
+    <li><a href="#steps">Как проходит</a></li>
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Записаться</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero-section">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">Доктор медицинских наук · Профессор</div>
+      <h1>Доказательная психотерапия <em>без шаблонов</em></h1>
+      <p class="hero-sub">Помогаю понять себя, найти опоры и пройти свой путь осознанно. Без нравоучений — только наука и честный разговор.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Записаться на консультацию</a>
+        <a href="#about" class="btn-ghost">Узнать подробнее →</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-num">27+</div><div class="hstat-label">лет практики</div></div>
+        <div><div class="hstat-num">500+</div><div class="hstat-label">публикаций</div></div>
+        <div><div class="hstat-num">5000+</div><div class="hstat-label">пациентов</div></div>
+        <div><div class="hstat-num">1000+</div><div class="hstat-label">обученных специалистов</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="hero-card-avatar" style="font-size:0">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <div class="hero-card-name">Иван Иванович</div>
+          <div class="hero-card-role">Иванов</div>
+        </div>
+      </div>
+      <hr class="hero-card-divider">
+      <div class="hero-badge">
+        <div class="hero-badge-icon" style="font-size:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mint)"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="hero-badge-text">Доктор медицинских наук, профессор кафедры психиатрии</div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-icon" style="font-size:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mint)"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div class="hero-badge-text">Эксперт ВАК при Минобрнауки РФ. Лауреат «Золотые имена Высшей школы»</div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-icon" style="font-size:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mint)"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></div>
+        <div class="hero-badge-text">Онлайн-консультации · 60 минут · 25 000 ₽</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEMS -->
+<section class="section" id="problems">
+  <div class="container">
+    <div class="s-label">С чем я помогаю</div>
+    <h2 class="s-title">Узнаёте себя?</h2>
+    <p class="s-sub">Многие ситуации кажутся уникальными, но за ними стоят понятные механизмы — с которыми можно работать.</p>
+    <div class="problems-grid">
+      <div class="prob-card fade-up">
+        <div class="prob-title">Спасаю всех, а меня никто</div>
+        <div class="prob-desc">Это может быть созависимостью. Живёте чужой жизнью, теряете себя в отношениях, но уйти страшно — вдруг без вас он/она пропадёт.</div>
+      </div>
+      <div class="prob-card fade-up">
+        <div class="prob-title">Снова на одни и те же грабли</div>
+        <div class="prob-desc">Повторяющийся жизненный сценарий. Выбираете не тех партнёров, попадаете в одни и те же конфликты. Обещаете «по-другому», но история повторяется.</div>
+      </div>
+      <div class="prob-card fade-up">
+        <div class="prob-title">Вроде всё есть, а счастья нет</div>
+        <div class="prob-desc">Карьера, семья, достаток. Всё, о чём мечтали. Но внутри — пустота. И стыдно жаловаться, потому что «у других хуже».</div>
+      </div>
+      <div class="prob-card fade-up">
+        <div class="prob-title">Ничего не хочется. Вообще</div>
+        <div class="prob-desc">За этим часто стоит нарушение настроения — от субдепрессии до апатии. Вставать с дивана — подвиг. И непонятно: это лень, усталость или что-то другое.</div>
+      </div>
+      <div class="prob-card fade-up">
+        <div class="prob-title">Делаю себе больно и не могу прекратить</div>
+        <div class="prob-desc">Еда, алкоголь, рискованные поступки, отношения, в которых унижают. Вы понимаете, что это разрушает. Но без этого — ещё хуже. И вы в ловушке.</div>
+      </div>
+      <div class="prob-card fade-up">
+        <div class="prob-title">Боюсь будущего или прошлого</div>
+        <div class="prob-desc">Нарушение адаптации — когда психика не справляется с изменениями. Либо не можете отпустить прошлое, либо страшно смотреть вперёд.</div>
+      </div>
+      <div class="prob-card fade-up">
+        <div class="prob-title">Живу как на вулкане</div>
+        <div class="prob-desc">Постоянное напряжение, которое не отпускает. Вроде всё нормально, а внутри трясёт. Спите плохо, просыпаетесь уставшими. Врачи говорят «всё в порядке», но вы чувствуете — что-то не так.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section" id="benefits" style="background:var(--navy);">
+  <div class="container">
+    <div class="s-label-light">Что вы получите</div>
+    <h2 class="s-title s-title-light">Спокойный разбор вашей ситуации</h2>
+    <p class="s-sub s-sub-light">Без оценок и лишней теории. Профессионально, структурно и по делу.</p>
+    <div class="benefits-grid">
+      <div class="ben-card fade-up">
+        <div class="ben-icon" style="font-size:0"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="ben-title">Сэкономите время</div>
+        <div class="ben-desc">Быстрее поймёте, что с вами происходит, вместо того чтобы годами искать ответы самостоятельно.</div>
+      </div>
+      <div class="ben-card fade-up">
+        <div class="ben-icon" style="font-size:0"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="ben-title">Снизите напряжение</div>
+        <div class="ben-desc">Не доведёте состояние до ухудшения. Первые сдвиги люди замечают уже в процессе работы.</div>
+      </div>
+      <div class="ben-card fade-up">
+        <div class="ben-icon" style="font-size:0"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <div class="ben-title">Избежите ошибок</div>
+        <div class="ben-desc">Которые часто усугубляют ситуацию. Правильный путь виден только когда понимаешь механизм.</div>
+      </div>
+      <div class="ben-card fade-up">
+        <div class="ben-icon" style="font-size:0"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m2 22 5.5-1.5L21 7l-4-4L3.5 16.5 2 22z"/></svg></div>
+        <div class="ben-title">Найдёте решения</div>
+        <div class="ben-desc">Вместо бесполезных попыток «взять себя в руки» — конкретные инструменты под вашу ситуацию.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="section" id="steps" style="background:var(--cream);">
+  <div class="container">
+    <div class="s-label">Как проходит</div>
+    <h2 class="s-title">Консультация шаг за шагом</h2>
+    <p class="s-sub">Не нужно готовить речь и настраиваться. Просто напишите.</p>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-num">01</div>
+        <div class="step-title">Обращение</div>
+        <div class="step-desc">Оставляете заявку и кратко описываете, что вас беспокоит.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">02</div>
+        <div class="step-title">Оплата</div>
+        <div class="step-desc">Подбираем удобное время и формат. Подтверждаем запись после оплаты.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">03</div>
+        <div class="step-title">Подготовка</div>
+        <div class="step-desc">Перед встречей вы отвечаете на несколько вопросов — чтобы лучше понять вашу ситуацию.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">04</div>
+        <div class="step-title">Встреча</div>
+        <div class="step-desc">Спокойно разбираем запрос и ищем подходящие решения. 60 минут один на один.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="about-photo">
+        <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+        <div class="about-award">
+          <div class="about-award-icon" style="font-size:0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          <div class="about-award-text"><strong>Золотые имена Высшей школы</strong>Лауреат национальной премии</div>
+        </div>
+      </div>
+      <div>
+        <div class="s-label">Обо мне</div>
+        <h2 class="s-title">Иванов Иван Иванович</h2>
+        <p style="font-size:16px;color:var(--text2);line-height:1.75;margin-bottom:16px;">Доктор медицинских наук, профессор кафедры психиатрии. 27 лет в практической психотерапии. Работаю с людьми, которые хотят разобраться в себе — без постановки на учёт и официальных документов.</p>
+        <div class="about-stats-grid">
+          <div class="astat"><div class="astat-num">27+</div><div class="astat-label">лет практики</div></div>
+          <div class="astat"><div class="astat-num">500+</div><div class="astat-label">научных публикаций</div></div>
+          <div class="astat"><div class="astat-num">5000+</div><div class="astat-label">пациентов</div></div>
+          <div class="astat"><div class="astat-num">1000+</div><div class="astat-label">обученных специалистов</div></div>
+        </div>
+        <div class="about-list">
+          <div class="about-list-item">Доктор медицинских наук, профессор кафедры психиатрии</div>
+          <div class="about-list-item">Эксперт ВАК при Минобрнауки РФ</div>
+          <div class="about-list-item">Член правления рязанского отделения Российского общества психиатров</div>
+          <div class="about-list-item">Лауреат «Золотые имена Высшей школы»</div>
+          <div class="about-list-item">Автор 3 книг по психотерапии, переведённых на несколько языков</div>
+        </div>
+        <div class="about-quote">«Моя миссия — помогать людям перестать бояться психотерапии, понимать себя и решать проблемы через науку, опыт и честный разговор»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews" style="background:var(--navy);">
+  <div class="container">
+    <div class="s-label-light">Отзывы</div>
+    <h2 class="s-title s-title-light">Слова благодарности</h2>
+    <p class="s-sub s-sub-light">Реальные истории людей, которые решились на разговор.</p>
+    <div class="reviews-grid">
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">Я жила в постоянном УЖАСЕ. Без причины. Иван Иванович помог понять откуда. Тревога не ушла — но я перестала от неё зависеть. Это как выдохнуть!</div>
+        <div class="rev-author"><strong>Женщина, 32 года</strong><span>Постоянная тревога и напряжение</span></div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">Странно. Отношения всегда заканчивались одинаково. Оказалось — я сам всё организовывал. Разобрал. Починил.</div>
+        <div class="rev-author"><strong>Мужчина, 36 лет</strong><span>Одни и те же проблемы в отношениях</span></div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">Чувствовал себя овощем. А сейчас энергия вернулась, когда понял причины. Спасибо!</div>
+        <div class="rev-author"><strong>Мужчина, 40 лет</strong><span>Выгорание и потеря интереса</span></div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">Долго находилась в отношениях, где многое терпела. Постепенно стало ясно, что меня удерживает. Сейчас по-другому смотрю на себя и свои границы.</div>
+        <div class="rev-author"><strong>Женщина, 38 лет</strong><span>Зависимость от отношений</span></div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">Думал, что мои срывы — это слабость характера. На консультации выяснилось — устойчивая, годами отработанная модель. Когда разобрали откуда это — появилась возможность остановиться.</div>
+        <div class="rev-author"><strong>Мужчина, 51 год</strong><span>Проблемы с алкоголем</span></div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">Ушла из отношений, где себя теряла. Теперь свои границы вижу! Это главное.</div>
+        <div class="rev-author"><strong>Женщина, 41 год</strong><span>Сложно справиться с изменениями</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section class="section" id="formats" style="background:var(--cream);">
+  <div class="container">
+    <div class="s-label">Форматы</div>
+    <h2 class="s-title">Как мы можем работать</h2>
+    <p class="s-sub">Выберите то, что подходит именно вам.</p>
+    <div class="formats-grid">
+      <div class="fmt-card featured fade-up">
+        <div class="fmt-icon" style="font-size:0"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="fmt-title">Консультация 1 на 1</div>
+        <div class="fmt-price">25 000 ₽</div>
+        <div class="fmt-desc">60 минут онлайн. Для тех, кто хочет разобраться в себе. Не «изменить другого», а честно посмотреть на свою жизнь.</div>
+        <a href="#contact" class="fmt-btn">Записаться</a>
+      </div>
+      <div class="fmt-card fade-up">
+        <div class="fmt-icon" style="font-size:0"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="fmt-title">Курсы психотерапии</div>
+        <div class="fmt-price" style="color:var(--text2);font-size:16px;">Скоро</div>
+        <div class="fmt-desc">Лекции и материалы для студентов, специалистов и всех, кто хочет глубже разобраться в теме.</div>
+        <a href="#contact" class="fmt-btn-ghost">Узнать первым</a>
+      </div>
+      <div class="fmt-card fade-up">
+        <div class="fmt-icon" style="font-size:0"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect width="15" height="14" x="1" y="5" rx="2" ry="2"/></svg></div>
+        <div class="fmt-title">Лекции и видео</div>
+        <div class="fmt-price" style="color:#3B9C5E;font-size:16px;font-weight:700;">Бесплатно</div>
+        <div class="fmt-desc">Миллионы просмотров. YouTube, RuTube, VK. Поймёте, о чём я и подходит ли вам этот разговор.</div>
+        <a href="#" class="fmt-btn-ghost">Смотреть лекции</a>
+      </div>
+      <div class="fmt-card fade-up">
+        <div class="fmt-icon" style="font-size:0"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+        <div class="fmt-title">Авторские книги</div>
+        <div class="fmt-price" style="color:var(--navy);font-size:16px;font-weight:700;">От 500 ₽</div>
+        <div class="fmt-desc">Для тех, кому проще сначала прочитать, чем спросить. Три книги о разных ситуациях.</div>
+        <a href="#" class="fmt-btn-ghost">Смотреть книги</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="s-label">Вопросы</div>
+    <h2 class="s-title">Часто спрашивают</h2>
+    <p class="s-sub" style="margin-bottom:32px;">Отвечаю честно и без лишней теории.</p>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">А если со мной «всё сложнее, чем у других» — это можно изменить? <div class="faq-icon">+</div></div>
+        <div class="faq-a">У большинства людей возникает такое ощущение. На практике оказывается, что структура одна и та же — просто она запуталась. С этим можно работать шаг за шагом, без попытки «исправить себя целиком».</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Я переживаю за конфиденциальность. Вдруг кто-то узнает? <div class="faq-icon">+</div></div>
+        <div class="faq-a">Всё, что вы рассказываете, остаётся между нами. Я не передаю информацию третьим лицам и ничего не фиксирую официально. Онлайн-консультация не связана с постановкой на учёт.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Сколько времени занимает терапия и когда станет легче? <div class="faq-icon">+</div></div>
+        <div class="faq-a">У всех по-разному. Иногда изменения начинаются довольно быстро, иногда требуется больше времени. Но чаще всего первые сдвиги люди замечают уже в процессе.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Я понимаю проблему, но всё равно ничего не меняется. Это нормально? <div class="faq-icon">+</div></div>
+        <div class="faq-a">Да, очень типично. Понимание — это только первый слой. Часто разные внутренние части тянут в разные стороны — поэтому знание не превращается в действие. Именно здесь и начинается настоящая работа.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="background:var(--navy);">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="s-label-light">Я на связи</div>
+        <h2 class="s-title s-title-light">Не нужно готовить речь</h2>
+        <p>Просто оставьте свои контакты — и я вам отвечу. Опишите кратко, что вас беспокоит.</p>
+        <div class="contact-features">
+          <div class="contact-feat"><div class="contact-feat-icon" style="font-size:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>Полная конфиденциальность — никаких записей и учёта</div>
+          <div class="contact-feat"><div class="contact-feat-icon" style="font-size:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg></div>Онлайн-формат — из любой точки мира</div>
+          <div class="contact-feat"><div class="contact-feat-icon" style="font-size:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>60 минут — структурированная, точная работа</div>
+          <div class="contact-feat"><div class="contact-feat-icon" style="font-size:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></div>Ответ в течение 24 часов</div>
+        </div>
+      </div>
+      <div>
+        <form class="c-form" id="c-form" onsubmit="submitForm(event)">
+          <input class="c-input" type="text" placeholder="Ваше имя" required>
+          <input class="c-input" type="tel" placeholder="Телефон" required>
+          <textarea class="c-input c-textarea" placeholder="Опишите кратко ваш запрос"></textarea>
+          <label class="c-check"><input type="checkbox" required> Я согласен на обработку персональных данных</label>
+          <label class="c-check"><input type="checkbox" required> Я подтверждаю, что онлайн-консультация носит информационный характер и не является медицинской услугой</label>
+          <button type="submit" class="c-submit">Отправить заявку</button>
+        </form>
+        <div class="c-success" id="c-success">
+          <div class="c-success-icon">✅</div>
+          <div class="c-success-title">Заявка отправлена!</div>
+          <div class="c-success-text">Иван Иванович свяжется с вами в ближайшее время.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Иванов Иван Иванович</span>
+  <span>Доктор медицинских наук · Психотерапевт</span>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('c-form').style.display = 'none';
+  document.getElementById('c-success').style.display = 'block';
+}
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
